@@ -1,4 +1,4 @@
-FROM portainer/base as production
+FROM portainer/base AS production
 
 LABEL org.opencontainers.image.title="Portainer" \
   org.opencontainers.image.description="Docker container management made simple, with the world’s most popular GUI-based container management platform." \
@@ -27,7 +27,7 @@ EXPOSE 9000
 EXPOSE 9443
 EXPOSE 8000
 
-LABEL io.portainer.server true
+LABEL io.portainer.server=true
 
 ENTRYPOINT ["/portainer"]
 

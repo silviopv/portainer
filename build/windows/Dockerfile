@@ -1,5 +1,5 @@
 ARG OSVERSION
-FROM --platform=linux/amd64 gcr.io/k8s-staging-e2e-test-images/windows-servercore-cache:1.0-linux-amd64-${OSVERSION} as core
+FROM --platform=linux/amd64 gcr.io/k8s-staging-e2e-test-images/windows-servercore-cache:1.0-linux-amd64-${OSVERSION} AS core
 
 FROM mcr.microsoft.com/windows/nanoserver:${OSVERSION} as production
 
@@ -19,6 +19,6 @@ EXPOSE 9000
 EXPOSE 9443
 EXPOSE 8000
 
-LABEL io.portainer.server true
+LABEL io.portainer.server=true
 
 ENTRYPOINT ["/portainer.exe"]
