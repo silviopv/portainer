@@ -69,7 +69,8 @@ dev: ## Run both the client and server in development mode
 dev-client: ## Run the client in development mode
 	pnpm install && pnpm run dev
 
-dev-server: build-server ## Run the server in development mode
+dev-server: ## Run the server in development mode
+	make PLATFORM=linux build-server
 	@./dev/run_container.sh
 
 dev-server-podman: build-server ## Run the server in development mode
