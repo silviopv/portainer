@@ -133,7 +133,10 @@ func GetResource(ctx context.Context, token string, resourceURI string) (map[str
 
 	content, _, err := mime.ParseMediaType(resp.Header.Get("Content-Type"))
 	if err != nil {
-		return nil, err
+		// Some providers (e.g., Cloudflare Access) return malformed Content-Type headers
+		// like "application/json; charset=utf-8, application/json" which fail mime parsing.
+		// Fall back to extracting the base media type manually.
+		content = extractBaseMediaType(resp.Header.Get("Content-Type"))
 	}
 
 	if content == "application/x-www-form-urlencoded" || content == "text/plain" {
@@ -174,4 +177,21 @@ func buildConfig(config *portainer.OAuthSettings) *oauth2.Config {
 			AuthStyle: config.AuthStyle,
 		},
 	}
+}
+
+// extractBaseMediaType extracts the base media type from a Content-Type header
+// when standard mime parsing fails. This handles malformed headers like
+// "application/json; charset=utf-8, application/json" from providers like Cloudflare.
+func extractBaseMediaType(contentType string) string {
+	contentType = strings.TrimSpace(contentType)
+	if contentType == "" {
+		return ""
+	}
+
+	// Extract the part before any semicolon or comma
+	if idx := strings.IndexAny(contentType, ";,"); idx != -1 {
+		contentType = contentType[:idx]
+	}
+
+	return strings.TrimSpace(strings.ToLower(contentType))
 }
